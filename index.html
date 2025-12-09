@@ -281,6 +281,28 @@
             margin-bottom: 15px;
         }
         
+        /* Consideraciones especiales */
+        .considerations-list {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .considerations-list li {
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        
+        .sub-list {
+            padding-left: 25px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .sub-list li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
         /* Sección de plataformas */
         .platforms {
             display: grid;
@@ -502,6 +524,20 @@
         }
         
         /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+        
         @media (max-width: 768px) {
             .header-container {
                 flex-direction: column;
@@ -514,16 +550,30 @@
             }
             
             .hero-title {
-                font-size: 2rem;
+                font-size: 1.8rem;
             }
             
             .hero-subtitle {
                 font-size: 1.1rem;
             }
             
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
             .investment-table {
                 display: block;
                 overflow-x: auto;
+                font-size: 0.9rem;
+            }
+            
+            .investment-table th,
+            .investment-table td {
+                padding: 10px;
             }
             
             .access-container {
@@ -536,10 +586,62 @@
             
             .platforms {
                 grid-template-columns: 1fr;
+                gap: 20px;
             }
             
             .logo-img {
                 height: 50px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .video-link {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .video-icon {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .content-box {
+                padding: 15px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .access-btn {
+                padding: 12px 20px;
+            }
+            
+            .password-input {
+                padding: 12px;
+            }
+            
+            .container {
+                padding: 0 15px;
             }
         }
     </style>
@@ -759,6 +861,31 @@
                     
                     <h3>Pago recurrente</h3>
                     <p>Plataforma digital + acompañamiento pedagógico mensual, por valor de USD 8.000 divididos en pagos de USD 800 Mensuales.</p>
+                </div>
+            </section>
+            
+            <!-- Consideraciones -->
+            <section id="consideraciones">
+                <h2 class="section-title">7. Consideraciones</h2>
+                <div class="content-box">
+                    <ul class="considerations-list">
+                        <li>
+                            <strong>A. La persona encargada de dictar la cátedra de robótica educativa requiere de un entrenamiento previo</strong> cuyo tiempo de preparación dependerá directamente de sus habilidades y conocimientos previos en:
+                            <ul class="sub-list">
+                                <li>1. Programación o codificación</li>
+                                <li>2. Diseño estructural</li>
+                                <li>3. Modelación 3D</li>
+                                <li>4. Construcción de prototipos</li>
+                            </ul>
+                            En caso de ser Lorena, podríamos estar listos habiendo cubierto el plan de capacitación completo en 4 meses como mínimo y es totalmente viable.
+                        </li>
+                        <li>
+                            <strong>B. El precio de la propuesta está en dólares americanos (USD).</strong>
+                        </li>
+                        <li>
+                            <strong>C. No incluí mis viáticos ni tiquetes aéreos.</strong> De requerir mi presencia en el sitio deben agregarse estos valores por un lapso de tiempo de 15 días.
+                        </li>
+                    </ul>
                 </div>
             </section>
             
