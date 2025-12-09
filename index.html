@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Implementación - Cátedra de Robótica Educativa | Artifex Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables y reset */
+        :root {
+            --primary-color: #1a365d; /* Azul oscuro */
+            --secondary-color: #d45d29; /* Naranja */
+            --accent-color: #2d7dd2; /* Azul claro */
+            --light-color: #f8f9fa;
+            --dark-color: #333333;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #fefefe;
+        }
+        
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Estilos de acceso */
+        .access-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .access-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+        
+        .access-logo {
+            max-width: 250px;
+            margin: 0 auto 25px;
+        }
+        
+        .access-logo img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .access-title {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .access-subtitle {
+            color: var(--gray-color);
+            margin-bottom: 30px;
+        }
+        
+        .password-form {
+            margin-top: 20px;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .password-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(45, 125, 210, 0.1);
+        }
+        
+        .access-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        .access-btn:hover {
+            background-color: #b84d22;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        /* Estilos de la página principal */
+        .page-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .page-content.show {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Header ajustado - solo logo naranja/azul */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 60px;
+            width: auto;
+        }
+        
+        .header-info {
+            text-align: right;
+        }
+        
+        .header-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .header-subtitle {
+            color: var(--gray-color);
+            font-size: 1rem;
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a4365 100%);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 60px;
+        }
+        
+        .hero-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero-logo {
+            max-width: 180px;
+            margin-bottom: 30px;
+        }
+        
+        .hero-logo img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            max-width: 900px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Secciones */
+        section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .content-box {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .content-box ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .content-box li {
+            margin-bottom: 10px;
+        }
+        
+        .content-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .content-box p {
+            margin-bottom: 15px;
+        }
+        
+        /* Sección de plataformas */
+        .platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .platform-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .platform-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .platform-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .credentials {
+            background-color: var(--light-gray);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+        
+        .credential-item {
+            margin-bottom: 10px;
+        }
+        
+        .credential-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        /* Enlaces de video corporativos */
+        .video-link-box {
+            background-color: rgba(45, 125, 210, 0.05);
+            border: 1px solid rgba(45, 125, 210, 0.2);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 20px 0;
+            transition: var(--transition);
+        }
+        
+        .video-link-box:hover {
+            background-color: rgba(45, 125, 210, 0.1);
+            border-color: var(--accent-color);
+        }
+        
+        .video-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+        
+        .video-icon {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+        }
+        
+        .video-info h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .video-info p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #1a6bc4;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #b84d22;
+        }
+        
+        /* Tabla de inversión */
+        .investment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .investment-table th,
+        .investment-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .investment-table th {
+            background-color: var(--light-gray);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .investment-table tr:last-child td {
+            font-weight: 600;
+            color: var(--primary-color);
+            background-color: rgba(45, 125, 210, 0.05);
+        }
+        
+        /* Módulo adicional */
+        .module-highlight {
+            background-color: rgba(212, 93, 41, 0.08);
+            border-left-color: var(--secondary-color);
+        }
+        
+        /* Contact info */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-item i {
+            color: var(--secondary-color);
+            width: 20px;
+        }
+        
+        /* Footer ajustado - fondo blanco, letras azules/negras */
+        footer {
+            background-color: white;
+            color: var(--dark-color);
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            max-width: 180px;
+            margin-bottom: 25px;
+        }
+        
+        .footer-logo img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .footer-signature {
+            margin: 30px 0;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .signature-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .footer-info {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--light-gray);
+            width: 100%;
+        }
+        
+        .validity-notice {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .copyright {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .header-info {
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .investment-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .access-container {
+                padding: 30px 20px;
+            }
+            
+            .content-box {
+                padding: 20px;
+            }
+            
+            .platforms {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de acceso por contraseña -->
+    <div class="access-overlay" id="accessOverlay">
+        <div class="access-container">
+            <div class="access-logo">
+                <img src="https://res.cloudinary.com/dndqz36tv/image/upload/v1765239380/ARTIFEX_naranja-azul_ufp5ss.png" alt="Artifex Education Logo">
+            </div>
+            <h1 class="access-title">Acceso Restringido</h1>
+            <p class="access-subtitle">Esta propuesta está dirigida exclusivamente a GB Neuro Project. Ingrese la contraseña para continuar.</p>
+            
+            <form class="password-form" id="passwordForm">
+                <input type="password" class="password-input" id="passwordInput" placeholder="Ingrese la contraseña" required>
+                <button type="submit" class="access-btn">Acceder a la Propuesta</button>
+                <div class="error-message" id="errorMessage">Contraseña incorrecta. Intente nuevamente.</div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Contenido principal de la propuesta -->
+    <div class="page-content" id="pageContent">
+        <!-- Header ajustado -->
+        <header>
+            <div class="container header-container">
+                <div class="logo">
+                    <img src="https://res.cloudinary.com/dndqz36tv/image/upload/v1765239380/ARTIFEX_naranja-azul_ufp5ss.png" alt="Artifex Logo" class="logo-img">
+                </div>
+                <div class="header-info">
+                    <h1 class="header-title">PROPUESTA DE IMPLEMENTACIÓN</h1>
+                    <p class="header-subtitle">Cátedra de Robótica Educativa</p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-logo">
+                    <img src="https://res.cloudinary.com/dndqz36tv/image/upload/v1765239380/ARTIFEX_naranja-azul_ufp5ss.png" alt="Artifex Logo">
+                </div>
+                <h1 class="hero-title">Propuesta de Implementación</h1>
+                <h2 class="hero-subtitle">Programa Integral de Robótica Educativa</h2>
+                <p class="hero-description">
+                    Presentada a: <strong>GB NEURO PROJECT</strong><br>
+                    Rectora: <strong>Magister Olga Jessica Rodriguez Alonso</strong><br>
+                    Puerto Rico
+                </p>
+            </div>
+        </section>
+        
+        <!-- Contenido principal -->
+        <main class="container">
+            <!-- Introducción -->
+            <section id="introduccion">
+                <h2 class="section-title">1. Introducción</h2>
+                <div class="content-box">
+                    <p>Esta propuesta presenta el diseño, implementación y acompañamiento integral de un Programa de Robótica Educativa para el Colegio GB Neuro Project en Puerto Rico, dirigido a los grados desde tercero (3°) hasta once (11°).</p>
+                    <p>El proyecto integra currículo, competencias, clases, laboratorio, capacitación docente y una plataforma digital de gestión académica especializada.</p>
+                </div>
+            </section>
+            
+            <!-- Alcance del Servicio -->
+            <section id="alcance">
+                <h2 class="section-title">2. Alcance del Servicio</h2>
+                <div class="content-box">
+                    <p>El programa contempla:</p>
+                    <ul>
+                        <li>Diseño completo del plan de estudios por grado.</li>
+                        <li>Definición de competencias y desempeños de comprensión.</li>
+                        <li>Diseño del aula/laboratorio de robótica.</li>
+                        <li>Asesoría completa para compra de equipos.</li>
+                        <li>Licencia anual para el uso de la plataforma digital de gestión académica LUDENS.</li>
+                        <li>Capacitación docente.</li>
+                        <li>Acompañamiento pedagógico anual.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Plataforma de Gestión Académica -->
+            <section id="plataforma">
+                <h2 class="section-title">3. Plataforma de Gestión Académica</h2>
+                <div class="content-box">
+                    <p>La plataforma de gestión académica del proyecto es <strong>LUDENS</strong> de propiedad de Artifex y será la herramienta digital desde la cual se gestionan todas las clases, los proyectos, los equipos, la asistencia y el monitoreo de avances desde las calificaciones.</p>
+                    
+                    <div class="platforms">
+                        <div class="platform-card">
+                            <div class="platform-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3 class="platform-title">Acceso Estudiante</h3>
+                            <div class="credentials">
+                                <div class="credential-item">
+                                    <span class="credential-label">Plataforma:</span> <a href="https://ludens.dev" target="_blank">https://ludens.dev</a>
+                                </div>
+                                <div class="credential-item">
+                                    <span class="credential-label">Usuario:</span> GB001
+                                </div>
+                                <div class="credential-item">
+                                    <span class="credential-label">Contraseña:</span> 12345678
+                                </div>
+                            </div>
+                            
+                            <div class="video-link-box">
+                                <a href="https://youtu.be/XKK8VzqUXU8?si=WX5Gpwu0r6BYUFX0" target="_blank" class="video-link">
+                                    <div class="video-icon">
+                                        <i class="fas fa-play-circle"></i>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Tutorial Plataforma LUDENS - Estudiante</h4>
+                                        <p>Video explicativo sobre el uso de la plataforma desde la perspectiva del estudiante</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="platform-card">
+                            <div class="platform-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h3 class="platform-title">Acceso Docente</h3>
+                            <div class="credentials">
+                                <div class="credential-item">
+                                    <span class="credential-label">Plataforma:</span> <a href="https://ludens.dev" target="_blank">https://ludens.dev</a>
+                                </div>
+                                <div class="credential-item">
+                                    <span class="credential-label">Usuario:</span> 12345678
+                                </div>
+                                <div class="credential-item">
+                                    <span class="credential-label">Contraseña:</span> 123456
+                                </div>
+                            </div>
+                            
+                            <div class="video-link-box">
+                                <a href="https://youtu.be/wIZ6gqFO32w?si=gALCvwAAolxNWd4P" target="_blank" class="video-link">
+                                    <div class="video-icon">
+                                        <i class="fas fa-play-circle"></i>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Tutorial Plataforma LUDENS - Docente</h4>
+                                        <p>Video explicativo sobre el uso de la plataforma desde la perspectiva del docente</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Plan de Área -->
+            <section id="plan-area">
+                <h2 class="section-title">4. Plan de Área</h2>
+                <div class="content-box">
+                    <p>El plan de área es un componente estructural del servicio que ofrece Artifex por lo cual se anexa un ejemplo para grado sexto de la estructura y los lineamientos que se siguen para este documento que se convierte en carta de navegación institucional alrededor de la cátedra.</p>
+                    <p>El ejemplo se puede visualizar a través del siguiente link:</p>
+                    <a href="https://drive.google.com/file/d/1bMoxeKAV8ib2WKJw2NQ_TTK3nomXoMpE/view?usp=drive_link" target="_blank" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i> Ver Ejemplo de Plan de Área
+                    </a>
+                </div>
+            </section>
+            
+            <!-- Desglose de Inversión -->
+            <section id="inversion">
+                <h2 class="section-title">5. Desglose de Inversión (USD)</h2>
+                <div class="content-box">
+                    <table class="investment-table">
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Descripción</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Diseño Curricular Completo</td>
+                                <td>9 grados, 3 Proyectos anuales por grado, 30 Clases anuales por grado, integrado a la plataforma LUDENS</td>
+                                <td>$6.000</td>
+                            </tr>
+                            <tr>
+                                <td>Diseño de Laboratorio y Asesoría de Compras</td>
+                                <td>Beneficio para la institución por la alianza comercial</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>Licencia Plataforma Digital LUDENS (1 año)</td>
+                                <td>Acceso completo a la plataforma de gestión académica</td>
+                                <td>$3.000</td>
+                            </tr>
+                            <tr>
+                                <td>Acompañamiento Pedagógico Anual</td>
+                                <td>Soporte continuo durante la implementación</td>
+                                <td>$5.000</td>
+                            </tr>
+                            <tr>
+                                <td>Capacitación Docente</td>
+                                <td>Formación especializada para el equipo docente</td>
+                                <td>$1.000</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><strong>TOTAL INVERSIÓN ANUAL</strong></td>
+                                <td><strong>$15.000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Modelo de Negocio -->
+            <section id="modelo-negocio">
+                <h2 class="section-title">6. Modelo de Negocio</h2>
+                <div class="content-box">
+                    <h3>Pago inicial</h3>
+                    <p>Diseño Curricular Completo + Capacitación Docente, por valor de USD 7.000, a la firma del contrato.</p>
+                    
+                    <h3>Pago recurrente</h3>
+                    <p>Plataforma digital + acompañamiento pedagógico mensual, por valor de USD 8.000 divididos en pagos de USD 800 Mensuales.</p>
+                </div>
+            </section>
+            
+            <!-- Módulo Adicional -->
+            <section id="modulo-adicional">
+                <h2 class="section-title">Módulo Adicional - Thinking Skills Program</h2>
+                <div class="content-box module-highlight">
+                    <p>Para el fortalecimiento cognitivo y el desarrollo integral de los estudiantes.</p>
+                    
+                    <h3>Descripción del Módulo</h3>
+                    <p>En un mundo donde el conocimiento ya no es suficiente, el verdadero diferencial competitivo de los estudiantes está en su capacidad de pensar, analizar, crear, resolver problemas y tomar decisiones. Con esta visión nace el Thinking Skills Program, un programa integral de fortalecimiento cognitivo diseñado para potenciar las habilidades mentales, la lectura crítica y las inteligencias múltiples de los estudiantes de manera estructurada, medible y personalizada.</p>
+                    
+                    <p>Este programa integra sesiones semanales de entrenamiento del pensamiento, actividades de lectura crítica, desafíos mentales para la creatividad y el uso estratégico de videojuegos educativos, todo articulado dentro de una plataforma digital inteligente que permite realizar seguimiento individual, crear perfiles cognitivos y medir el progreso real de cada estudiante a lo largo del año académico.</p>
+                    
+                    <p>El Thinking Skills Program se implementa bajo un modelo de licenciamiento mensual por estudiante, con un valor de USD $20 mensuales.</p>
+                    
+                    <div class="video-link-box">
+                        <a href="https://youtu.be/Yi4yshr7_rs?si=fjn5SKEoapeRsWOB" target="_blank" class="video-link">
+                            <div class="video-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="video-info">
+                                <h4>Tutorial Thinking Skills Program</h4>
+                                <p>Video explicativo sobre el programa de fortalecimiento cognitivo</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Cierre -->
+            <section id="cierre">
+                <div class="content-box">
+                    <p>En Artifex Education creemos firmemente que la educación transforma realidades cuando se construye con visión, innovación y propósito. Esta propuesta integra currículo estructurado, tecnología educativa, robótica, pensamiento crítico y analítica del aprendizaje en un solo ecosistema formativo, diseñado para potenciar al máximo las capacidades de los estudiantes del GB Neuro Project.</p>
+                    
+                    <p>Agradecemos profundamente la oportunidad de presentar esta iniciativa y quedamos atentos para acompañarlos en cada etapa de este proceso de transformación educativa. Será un honor caminar junto a ustedes en la construcción de una educación innovadora, sólida y con proyección de futuro.</p>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer ajustado - fondo blanco, letras azules/negras -->
+        <footer>
+            <div class="container footer-container">
+                <div class="footer-logo">
+                    <img src="https://res.cloudinary.com/dndqz36tv/image/upload/v1765239380/ARTIFEX_naranja-azul_ufp5ss.png" alt="Artifex Education Logo">
+                </div>
+                
+                <div class="footer-signature">
+                    <div class="signature-content">
+                        <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--primary-color);">Cordialmente,</p>
+                        
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;">Hansel Peña Díaz</h3>
+                        <p style="color: var(--dark-color); margin-bottom: 20px;">Director – Artifex Education</p>
+                        
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>Celular: +57 314 309 0748</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-info">
+                    <div class="validity-notice" id="validityNotice">
+                        <i class="fas fa-calendar-alt"></i> Esta propuesta tiene una vigencia de 30 días a partir de la fecha actual
+                    </div>
+                    
+                    <div class="copyright">
+                        &copy; 2023 Artifex Education. Todos los derechos reservados. | Propuesta confidencial para GB Neuro Project
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Control de acceso por contraseña
+        document.addEventListener('DOMContentLoaded', function() {
+            const accessOverlay = document.getElementById('accessOverlay');
+            const pageContent = document.getElementById('pageContent');
+            const passwordForm = document.getElementById('passwordForm');
+            const passwordInput = document.getElementById('passwordInput');
+            const errorMessage = document.getElementById('errorMessage');
+            const validityNotice = document.getElementById('validityNotice');
+            
+            // Contraseña correcta
+            const correctPassword = 'cliente';
+            
+            // Verificar si ya se ingresó la contraseña previamente (en la misma sesión)
+            const accessGranted = sessionStorage.getItem('accessGranted');
+            
+            if (accessGranted === 'true') {
+                // Si ya se ingresó la contraseña en esta sesión, mostrar el contenido
+                grantAccess();
+            } else {
+                // Mostrar el overlay de acceso
+                accessOverlay.style.display = 'flex';
+            }
+            
+            // Manejar envío del formulario de contraseña
+            passwordForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const enteredPassword = passwordInput.value.trim();
+                
+                if (enteredPassword === correctPassword) {
+                    // Contraseña correcta
+                    grantAccess();
+                    // Guardar en sessionStorage para no pedir contraseña nuevamente en esta sesión
+                    sessionStorage.setItem('accessGranted', 'true');
+                } else {
+                    // Contraseña incorrecta
+                    errorMessage.style.display = 'block';
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                    
+                    // Ocultar mensaje de error después de 3 segundos
+                    setTimeout(() => {
+                        errorMessage.style.display = 'none';
+                    }, 3000);
+                }
+            });
+            
+            // Función para otorgar acceso
+            function grantAccess() {
+                // Ocultar overlay con animación
+                accessOverlay.style.opacity = '0';
+                
+                setTimeout(() => {
+                    accessOverlay.style.display = 'none';
+                    
+                    // Mostrar contenido con animación
+                    pageContent.classList.add('show');
+                    
+                    // Desplazar al inicio de la página
+                    window.scrollTo(0, 0);
+                }, 300);
+            }
+            
+            // Permitir acceder con la tecla Enter
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    passwordForm.dispatchEvent(new Event('submit'));
+                }
+            });
+            
+            // Inicializar foco en el campo de contraseña
+            if (accessOverlay.style.display !== 'none') {
+                passwordInput.focus();
+            }
+            
+            // Smooth scroll para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Función para calcular la fecha de vencimiento (30 días desde hoy)
+            function calculateExpirationDate() {
+                const today = new Date();
+                const expirationDate = new Date(today);
+                expirationDate.setDate(today.getDate() + 30);
+                
+                // Formatear la fecha en formato legible
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return expirationDate.toLocaleDateString('es-ES', options);
+            }
+            
+            // Mostrar fecha de vencimiento en el pie de página
+            function updateValidityNotice() {
+                if (validityNotice) {
+                    const expirationDate = calculateExpirationDate();
+                    validityNotice.innerHTML = `<i class="fas fa-calendar-alt"></i> Esta propuesta tiene una vigencia de 30 días (hasta el ${expirationDate})`;
+                }
+            }
+            
+            // Llamar a la función al cargar
+            updateValidityNotice();
+        });
+    </script>
+</body>
+</html>
